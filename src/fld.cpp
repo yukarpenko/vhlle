@@ -860,13 +860,6 @@ int Fluid::outputSurface(double tau, bool extendFO) {
     const int Nsegm = corn.get_Nelements();
     for (int isegm = 0; isegm < Nsegm; isegm++) {
      nelements++;
-     if(vorticityOn) {
-      fbetaBuf.precision(15);
-      fbetaBuf << setw(24) << tau + corn.get_centroid_elem(isegm, 0)
-              << setw(24) << getX(ix) + corn.get_centroid_elem(isegm, 1)
-              << setw(24) << getY(iy) + corn.get_centroid_elem(isegm, 2)
-              << setw(24) << getZ(iz) + corn.get_centroid_elem(isegm, 3);
-     }
      // ---- interpolation procedure
      double vxC = 0., vyC = 0., vzC = 0., TC = 0., mubC = 0., muqC = 0.,
             musC = 0., piC[10] = {0.}, PiC = 0., nbC = 0.,
@@ -987,6 +980,12 @@ int Fluid::outputSurface(double tau, bool extendFO) {
      ffreezeBuf << setw(24) << TC << setw(24) << mubC
                      << setw(24) << muqC << setw(24) << musC;
      if (vorticityOn) {
+      fbetaBuf.precision(15);
+      // Write coordinates only for accepted surface elements.
+      fbetaBuf << setw(24) << tau + corn.get_centroid_elem(isegm, 0)
+              << setw(24) << getX(ix) + corn.get_centroid_elem(isegm, 1)
+              << setw(24) << getY(iy) + corn.get_centroid_elem(isegm, 2)
+              << setw(24) << getZ(iz) + corn.get_centroid_elem(isegm, 3);
       for (int ii = 0; ii < 4; ii++) fbetaBuf << setw(24) << dsigma[ii];
       for (int ii = 0; ii < 4; ii++) fbetaBuf << setw(24) << uC[ii];
       fbetaBuf << setw(24) << TC << setw(24) << mubC << setw(24) << muqC
